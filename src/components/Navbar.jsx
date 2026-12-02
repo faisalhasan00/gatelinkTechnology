@@ -544,8 +544,8 @@ export default function Navbar() {
           {/* Right Action Button & Mobile Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <a
-              href="tel:+917382373824"
-              aria-label="Call GateLink Technologies at +91 7382373824"
+              href="tel:+919121863117"
+              aria-label="Call GateLink Technologies at +91 91218 63117"
               className="oz-desktop-contact"
               style={{
                 display: 'none',
@@ -691,7 +691,7 @@ export default function Navbar() {
             </a>
 
             <a
-              href="tel:+917382373824"
+              href="tel:+919121863117"
               style={{
                 marginTop: '16px',
                 display: 'flex',
@@ -708,7 +708,7 @@ export default function Navbar() {
               }}
             >
               <Phone size={16} />
-              <span>Call +91 7382373824</span>
+              <span>Call +91 91218 63117</span>
             </a>
           </div>
         </div>

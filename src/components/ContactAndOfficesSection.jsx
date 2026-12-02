@@ -71,20 +71,49 @@ export default function ContactAndOfficesSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
+    if (error) setError('');
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError('');
 
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${HYDERABAD_HEADQUARTERS.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: `+91 ${formData.phone}`,
+          purpose: formData.purpose,
+          message: formData.message,
+          _subject: `New GateLink Enquiry: ${formData.purpose || 'General'} - ${formData.name}`,
+          _replyto: formData.email,
+          _template: 'table'
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Failed to send your enquiry. Please try again.');
+      }
+
       setSubmitted(true);
       triggerConfetti();
-    }, 600);
+    } catch (err) {
+      setError(err.message || 'Unable to dispatch enquiry right now. Please email us directly.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -180,7 +209,17 @@ export default function ContactAndOfficesSection() {
                   Thank you, <strong>{formData.name}</strong>. A GateLink engineering lead will review your project requirements and connect within 4 business hours.
                 </p>
                 <button
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setError('');
+                    setFormData({
+                      name: '',
+                      email: '',
+                      phone: '',
+                      purpose: '',
+                      message: ''
+                    });
+                  }}
                   style={{
                     padding: '12px 28px',
                     borderRadius: '9999px',
@@ -359,6 +398,23 @@ export default function ContactAndOfficesSection() {
                     onBlur={(e) => (e.currentTarget.style.borderColor = '#d1d5db')}
                   />
                 </div>
+
+                {error && (
+                  <div
+                    role="alert"
+                    style={{
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      backgroundColor: '#fef2f2',
+                      border: '1px solid #fecaca',
+                      color: '#b91c1c',
+                      fontSize: '13.5px',
+                      fontWeight: '600'
+                    }}
+                  >
+                    {error}
+                  </div>
+                )}
 
                 {/* Submit Button matching live Ozrit */}
                 <div style={{ marginTop: '8px' }}>

@@ -206,7 +206,7 @@ export default function Footer() {
 
       {/* Floating WhatsApp Action Widget (Official OZRIT) */}
       <a
-        href="https://wa.me/919177756789"
+        href="https://wa.me/919121863117"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Connect on WhatsApp"
